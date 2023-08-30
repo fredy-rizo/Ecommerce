@@ -21,13 +21,18 @@ router.put("/:id/edited/post", validToken, editPost);
 
 router.delete("/:id/deleted/post", validToken, deletedPost);
 
-router.get("/:userId/post/:pag?/:perpage?", validToken, getPaginatedata, getPropPost);
+router.get(
+  "/:userId/post/:pag?/:perpage?",
+  validToken,
+  getPaginatedata,
+  getPropPost
+);
 
 router.get("/:id/postId", GetPostId);
 
-router.get("/search/:query", GetSearch);
+router.get("/search/:query/:pag?/:perpage?", getPaginatedata, GetSearch);
 
-router.get("/:pag?/:perpage?", getPaginatedata ,GetAllPost);
+router.get("/:pag?/:perpage?", getPaginatedata, GetAllPost);
 
 export default router;
 

@@ -52,7 +52,8 @@ export const agregate = async (req, res) => {
 };
 
 export const editPost = async (req, res) => {
-  if ( req.user.id || req.user.isAdmin == true) {//! Validacion para admin y user para editar la publicacion
+  if (req.user.id || req.user.isAdmin == true) {
+    //! Validacion para admin y user para editar la publicacion
     try {
       const { id } = req.params; //TODO Id de la publicacion que se va a editar
       const { titulo, desc, category, price } = req.body;
@@ -107,7 +108,8 @@ export const editPost = async (req, res) => {
 };
 
 export const deletedPost = async (req, res) => {
-  if (req.user.id || req.user.isAdmin == true) { //! Solo el admin y el usuario que la hizo pueden borrarla
+  if (req.user.id || req.user.isAdmin == true) {
+    //! Solo el admin y el usuario que la hizo pueden borrarla
     try {
       const { id } = req.params; //TODO Id de la publicacion que se desea eliminar
       Post.deleteOne({ _id: id })
@@ -198,13 +200,35 @@ export const GetPostId = async (req, res) => {
 
 export const GetSearch = async (req, res) => {
   try {
+    const cant = await Post.count();
     const Search = await Post.find({
       category: new RegExp(req.params.query, "i"),
       titulo: new RegExp(req.params.query, "i"),
-    });
-    return res
-      .status(200)
-      .json({ message: "Cargando......", status: true, Search });
+    })
+
+      .skip(req.body.skippag)
+      .limit(req.body.limit)
+      .sort({ _id: -1 })
+      .then(async (data) => {
+        res.json({
+          message: "Mostrando publicaciones",
+          status: true,
+          data,
+          pagination: {
+            pag: req.params.pag,
+            perpage: req.body.limit,
+            pags: Math.ceil(cant / req.body.limit),
+          },
+        });
+      })
+      .catch((error) => {
+        console.log(error.message);
+        res.json({
+          message: "Error al cargar todas publicaciones",
+          status: false,
+          error,
+        });
+      });
   } catch (err) {
     res.status(500).json(err);
   }
