@@ -1,46 +1,57 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+const { Schema } = mongoose;
 
-const UserSchema = mongoose.Schema({
-  name: {
-    type: String,
+const UserSchema = new Schema(
+  {
+    googleId: { type: String, default: "" },
+    token: { type: String, default: "" },
+    firstName: String,
+    lastName: String,
+    email: { type: String, lowercase: true },
+    password: { type: String, default: "" },
+    phone: { type: Number, default: 0 },
+    sex: {
+      type: String,
+      enum: ["Masculino", "Femenino", "Otro"],
+      required: true,
+    },
+    document: { type: Number, default: 0 },
+    documentType: {
+      type: String,
+      enum: ["CC", "CE", "Pasaporte"],
+      required: true,
+    },
+    birthdate: String,
+    roles: [{ name: String, value: String }],
+    activate: [{ name: String, value: String }],
+    login_code: { type: String, default: "" },
+    login_code_confirmed: { type: String, default: "" },
+    code_newpass: { type: String, default: "" },
+    code_confirm_pass: { type: String, default: "" },
   },
-  email: {
-    type: String,
-    uniqued: true,
-  },
-  password: {
-    type: String,
-  },
-  photoProfile: {
-    type: String,
-    default: "",
-  },
-  telefono:{
-    type: String,
-    default: ""
-  },
-  city:{
-    type: String,
-    default: ""
-  },
-  from:{
-    type: String,
-    default: ""    
-  },
-  isAdmin: {
-    type: String,
-    default: false,
-  },
-});
+  { timestamps: true }
+);
 
-UserSchema.statics.encryptPassword = async (password) => {
+/**
+ * activate user
+ * 1 = usuario activo
+ * 2 = usuario inactivo
+ */
+
+/**
+ * roles
+ * 1 = Usuario
+ * 2 = admin
+ */
+
+export const encryptPassword = async (password) => {
   const salt = await bcrypt.genSalt(5);
   return await bcrypt.hash(password, salt);
 };
 
-UserSchema.statics.comparePassword = async (password, receivedPassword) => {
+export const comparePassword = async (password, receivedPassword) => {
   return await bcrypt.compare(password, receivedPassword);
 };
 
-module.exports = mongoose.model("User", UserSchema);
+export const User = mongoose.model("User", UserSchema);

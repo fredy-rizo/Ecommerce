@@ -1,10 +1,12 @@
 import app from "./app";
+import config from "./config";
+import dataBase from "./database/dataBase";
 
-const main = () => {
-  app.listen(app.set("port"));
-  console.log(`Server on port ${app.get("port")}`);
-};
+const PORT = config.PORT || 3000;
 
-main();
-
-export default app;
+const start = performance.now();
+app.listen(PORT, () => {
+  console.log(`Server-startup: ${(performance.now() - start).toFixed(2)}ms`);
+  console.log(`Server on port ${PORT}`);
+  dataBase();
+});

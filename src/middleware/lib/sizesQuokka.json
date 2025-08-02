@@ -1,0 +1,72 @@
+{
+  "tallas_estandar_primera_linea_salida": [
+    {
+      "talla": "XS",
+      "ancho_pecho_cm": 46,
+      "largo_cm": 64,
+      "hombros_cm": 40,
+      "manga_cm": 18
+    },
+    {
+      "talla": "S",
+      "ancho_pecho_cm": 48,
+      "largo_cm": 66,
+      "hombros_cm": 42,
+      "manga_cm": 19
+    },
+    {
+      "talla": "M",
+      "ancho_pecho_cm": 50,
+      "largo_cm": 68,
+      "hombros_cm": 44,
+      "manga_cm": 20
+    },
+    {
+      "talla": "L",
+      "ancho_pecho_cm": 54,
+      "largo_cm": 72,
+      "hombros_cm": 47,
+      "manga_cm": 21
+    },
+    {
+      "talla": "XL",
+      "ancho_pecho_cm": 58,
+      "largo_cm": 76,
+      "hombros_cm": 50,
+      "manga_cm": 22
+    },
+    {
+      "talla": "XXL",
+      "ancho_pecho_cm": 62,
+      "largo_cm": 78,
+      "hombros_cm": 53,
+      "manga_cm": 23
+    }
+  ],
+  "comparativa_regular_vs_oversize_segunda_linea_salida": [
+    {
+      "talla_oversize": "S OV",
+      "equivalente_regular": "M regular",
+      "diferencia_largo_cm": 4,
+      "efecto_visual": "Holgado leve"
+    },
+    {
+      "talla_oversize": "M OV",
+      "equivalente_regular": "L o XL regular",
+      "diferencia_largo_cm": 6,
+      "efecto_visual": "Holgado medio"
+    },
+    {
+      "talla_oversize": "L OV",
+      "equivalente_regular": "XXL regular",
+      "diferencia_largo_cm": 8,
+      "efecto_visual": "Muy holgado"
+    },
+    {
+      "talla_oversize": "XL OV",
+      "equivalente_regular": "Más que XXL regular",
+      "diferencia_largo_cm": 10,
+      "efecto_visual": "Ultra baggy"
+    }
+  ]
+}
