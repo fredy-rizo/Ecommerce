@@ -227,3 +227,75 @@ export const updateCartQuantity = async (req, res) => {
     res.status(500).json(err);
   }
 };
+
+/**
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ */
+
+export const listMyBuy = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const cant = await Carts.find({ "user._id": userId }).countDocuments();
+    Carts.find({ "user._id": userId })
+      .skip(req.body.skippag)
+      .limit(req.body.limit)
+      .sort({ _id: -1 })
+      .then((data) =>
+        res.status(200).json({
+          msj: "Cargando mis compras",
+          status: true,
+          data,
+          pagination: {
+            pag: req.params.pag,
+            perpage: req.body.limit,
+            pags: Math.ceil(cant / req.body.limit),
+          },
+        })
+      )
+      .catch((err) =>
+        res
+          .status(203)
+          .json({ msj: "Error al cargar mis compras", status: false, err })
+      );
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
+
+/**
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ */
+
+export const listMySale = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const cant = await Carts.find({
+      "products.user._id": userId,
+    }).countDocuments();
+    Carts.find({ "products.user._id": userId })
+      .skip(req.body.skippag)
+      .limit(req.body.limit)
+      .sort({ _id: -1 })
+      .then((data) =>
+        res.status(200).json({
+          msj: "Cargando mis ventas",
+          status: true,
+          data,
+          pagination: {
+            pag: req.params.pag,
+            perpage: req.body.limit,
+            pags: Math.ceil(cant / req.body.limit),
+          },
+        })
+      )
+      .catch((err) =>
+        res
+          .status(203)
+          .json({ msj: "Error al cagar mis ventas", status: false, err })
+      );
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
