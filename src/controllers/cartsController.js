@@ -150,7 +150,10 @@ export const updateCartQuantity = async (req, res) => {
         .json({ msj: "Carrito no encontrado", status: false });
     }
 
-    const productIndex = cart.products.findIndex((p) => p._id === productId);
+    //* Encontrar producto en el carrito
+    const productIndex = cart.products.findIndex(
+      (p) => p._id.toString() === productId.toString()
+    );
     if (productIndex === -1) {
       return res
         .status(404)
@@ -165,8 +168,8 @@ export const updateCartQuantity = async (req, res) => {
         .json({ msj: "Producto no encontrado", status: false });
     }
 
-    // ✅ Cantidad actual en carrito
-    const currentQty = Number(cartProduct.cantBuy ?? 0);
+    //* Asegurar cantBuy
+    cartProduct.cantBuy = Number(cartProduct.cantBuy || 0);
     const price = Number(cartProduct.discountPrice || cartProduct.price || 0);
 
     if (action === "increase") {
@@ -176,25 +179,26 @@ export const updateCartQuantity = async (req, res) => {
           .json({ msj: "Sin stock disponible", status: false });
       }
 
-      // Aumentar
-      cartProduct.cantBuy = currentQty + 1;
+      //* Aumentar
+      cartProduct.cantBuy += 1;
       cartProduct.subtotal = price * cartProduct.cantBuy;
 
-      // Reducir stock del producto
+      //* Reducir stock del producto
       productX.minCant = (Number(productX.minCant) || 0) - 1;
       await productX.save();
     }
 
     if (action === "decrease") {
-      if (currentQty === 1) {
-        // Si solo hay 1 → eliminar del carrito
-        productX.minCant = (Number(productX.minCant) || 0) + 1;
+      if (cartProduct.cantBuy <= 1) {
+        //* Si solo hay 1 → eliminar del carrito
+        productX.minCant =
+          (Number(productX.minCant) || 0) + cartProduct.cantBuy;
         await productX.save();
 
         cart.products.splice(productIndex, 1);
       } else {
-        // Disminuir cantidad
-        cartProduct.cantBuy = currentQty - 1;
+        //* Disminuir cantidad
+        cartProduct.cantBuy -= 1;
         cartProduct.subtotal = price * cartProduct.cantBuy;
 
         // Devolver stock
@@ -203,7 +207,7 @@ export const updateCartQuantity = async (req, res) => {
       }
     }
 
-    // ✅ Recalcular totales
+    //* Recalcular totales
     cart.subtotal = cart.products.reduce(
       (acc, p) => acc + (Number(p.subtotal) || 0),
       0

@@ -21,6 +21,7 @@ const CartsSchema = new Schema(
         discount: String,
         discountPrice: String,
         minCant: Number,
+        cantBuy: { type: Number, default: 0 },
         subtotal: Number,
         date: Date,
       },
