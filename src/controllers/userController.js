@@ -78,6 +78,42 @@ export const updatePassword = async (req, res) => {
  * @param {import('express').Response} res
  */
 
+export const updatePasswordWithToken = async (req, res) => {
+  try {
+    const userId = req.params.userId;
+    const { email, newPassword, confirmNewPassword } = req.body;
+
+    const user = await User.findById(userId);
+    if (!user)
+      return res
+        .status(404)
+        .json({ msj: "Usuario no encontrado", status: false });
+
+    if (userId !== user._id.toString())
+      return res.status(403).json({ msj: "Sin permisos", status: false });
+
+    const emails = await User.findOne({ email });
+    if (email !== emails.email.toString())
+      return res.sta(403).json({ msj: "Email no coincide", status: false });
+
+    const has = await encryptPassword(newPassword && confirmNewPassword);
+    user.password = has;
+    await user.save();
+
+    res
+      .status(200)
+      .json({ msj: "Contraseña actualizada correctamente", status: false });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
+
+/**
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ */
+
 export const updateUser = async (req, res) => {
   try {
     const userId = req.params.userId;

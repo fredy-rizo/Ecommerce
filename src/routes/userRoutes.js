@@ -7,6 +7,7 @@ import {
   updateUser,
   updatePassword,
   updateRole,
+  updatePasswordWithToken,
 } from "../controllers/userController";
 import { Token } from "../middleware/tools/Token";
 import { Paginate } from "../middleware/tools/Paginate";
@@ -21,6 +22,8 @@ router.post("/login", login);
 router.post("/recovery-password", recoverPassword);
 
 router.post("/update-password", updatePassword);
+
+router.post("/update-password-token/:userId", Token, updatePasswordWithToken);
 
 router.post("/update/:userId/user", Token, updateUser);
 
