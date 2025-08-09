@@ -91,7 +91,7 @@ const sendMail = async (user) => {
                             <div class="line"></div>
                             <div>
                                 <p style="font-size: 18px; text-align: center; margin-bottom: 20px; color: #2c3e50;">
-                                    Hola ${user.userName},<br>
+                                    Hola${user.firstName} ${user.lastName},<br>
                                     Tu código de verificacón es:
                                 </p>
                             </div>
@@ -129,7 +129,7 @@ const sendMail = async (user) => {
   const info = await transporter.sendMail({
     from: `<${config.USER_EMAIL}>`,
     to: `${user.email}`,
-    subject: `Hola ${user.userName}`,
+    subject: `Hola ${user.firstName} ${user.lastName}`,
     html: htmlTemplate,
     attachments: [
       {
