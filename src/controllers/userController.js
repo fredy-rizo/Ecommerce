@@ -94,7 +94,7 @@ export const updatePasswordWithToken = async (req, res) => {
 
     const emails = await User.findOne({ email });
     if (email !== emails.email.toString())
-      return res.sta(403).json({ msj: "Email no coincide", status: false });
+      return res.status(403).json({ msj: "Email no coincide", status: false });
 
     const has = await encryptPassword(newPassword && confirmNewPassword);
     user.password = has;

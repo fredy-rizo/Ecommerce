@@ -1,9 +1,11 @@
-import express from "express";
-import morgan from "morgan";
 import cors from "cors";
+import morgan from "morgan";
 import config from "./config";
-import cookieParser from "cookie-parser";
+import express from "express";
 import session from "express-session";
+import swaggerJsdoc from "swagger-jsdoc";
+import cookieParser from "cookie-parser";
+import swaggerUi from "swagger-ui-express";
 
 import User from "./routes/userRoutes";
 import Product from "./routes/ProductRoutes";
@@ -12,6 +14,27 @@ import passport from "passport";
 require("./middleware/utils/passport");
 
 const app = express();
+
+const options = {
+  definition: {
+    openapi: "3.0.0",
+    info: {
+      title: "Ecommerce API",
+      version: "1.0.0",
+      description: "API de Ecommerce",
+    },
+    servers: [
+      {
+        url: "http://localhost:2005",
+      },
+    ],
+  },
+  apis: ["./src/routes/*.js"],
+};
+
+const swaggerSpec = swaggerJsdoc(options);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 console.log(config);
 
 app.use(session({ secret: "cats", resave: false, saveUninitialized: true }));
