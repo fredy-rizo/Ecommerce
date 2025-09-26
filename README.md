@@ -97,5 +97,7 @@
         - npm run dev
 
 📜 Scripts disponibles
+
     1. npm run dev → Instalar dependencias al clonar o descargar proyecto
+    
     2. npm run dev → Ejecutar proyecto en modo desarrollo (local)   
